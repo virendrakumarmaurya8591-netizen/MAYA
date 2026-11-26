@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07111b"><title>J.A.R.V.I.S. — Personal Assistant</title>
+  <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+  <div class="shell">
+    <header class="topbar">
+      <a class="brand" href="/"><span class="brand-mark">J</span><span>J.A.R.V.I.S.<small>PERSONAL ASSISTANT</small></span></a>
+      <div class="top-meta"><span class="online-dot"></span><span id="connection-label">LOCAL SYSTEM</span><span class="clock" id="clock">--:--:--</span></div>
+    </header>
+    <main>
+      <section class="hero">
+        <div class="hero-copy"><div class="eyebrow"><i></i> PERSONAL AI · LOCAL CONTROL</div><h1>Good <span id="greeting-time">day</span>,<br><em>Commander.</em></h1>
+          <p>Your voice-first personal assistant. Ready when you are.</p>
+          <div class="voice-controls"><button id="mic-button" class="mic-button" aria-label="Start listening"><span class="mic-icon">⌁</span></button><div><strong id="voice-state">Tap to speak</strong><small id="wake-hint">Say “Hey Jarvis” after enabling the mic</small></div><button id="voice-toggle" class="text-button">ENABLE VOICE</button></div>
+          <div class="transcript" id="transcript">Try: “Hey Jarvis, what's my system status?”</div>
+        </div>
+        <div class="reactor" aria-label="Voice activity visualization"><div class="reactor-ring ring-one"></div><div class="reactor-ring ring-two"></div><div class="reactor-ring ring-three"></div><div class="reactor-core"><span>J</span></div><div class="reactor-label">VOICE INTERFACE <b id="voice-indicator">STANDBY</b></div></div>
+      </section>
+      <section class="metrics" aria-label="Live system monitoring">
+        <article class="metric-card"><div class="metric-top"><span>PROCESSOR</span><span class="metric-symbol">⌘</span></div><div class="metric-value"><strong id="cpu-value">--</strong><span>%</span></div><div class="meter"><i id="cpu-bar"></i></div><small>CPU UTILIZATION</small></article>
+        <article class="metric-card"><div class="metric-top"><span>MEMORY</span><span class="metric-symbol">▤</span></div><div class="metric-value"><strong id="memory-value">--</strong><span>%</span></div><div class="meter"><i id="memory-bar"></i></div><small id="memory-detail">MEMORY IN USE</small></article>
+        <article class="metric-card"><div class="metric-top"><span>STORAGE</span><span class="metric-symbol">◫</span></div><div class="metric-value"><strong id="disk-value">--</strong><span>%</span></div><div class="meter"><i id="disk-bar"></i></div><small>WORKSPACE DRIVE</small></article>
+        <article class="metric-card system-card"><div class="metric-top"><span>SYSTEM STATUS</span><span class="status-pill"><i></i> ONLINE</span></div><div class="system-name" id="system-name">Checking system…</div><small id="system-extra">Local monitoring active</small><div class="system-foot"><span>AI <b id="ai-status">LOCAL</b></span><span>HOME <b id="home-status">NOT CONFIGURED</b></span></div></article>
+      </section>
+      <section class="workspace-grid">
+        <article class="panel assistant-panel"><div class="panel-heading"><div><div class="eyebrow">ASSISTANT</div><h2>Conversation</h2></div><button id="clear-chat" class="text-button">CLEAR</button></div>
+          <div id="chat-log" class="chat-log" aria-live="polite"><div class="message jarvis-message"><span class="avatar">J</span><div><small>J.A.R.V.I.S.</small><p>Systems are ready. You can speak, or type a command below.</p></div></div></div>
+          <form id="chat-form" class="chat-form"><input id="chat-input" autocomplete="off" placeholder="Ask me anything… / kuch bhi poochho" aria-label="Message JARVIS"><button type="submit" aria-label="Send message">➤</button></form>
+          <div class="quick-actions"><button data-command="What's my system status?">SYSTEM STATUS</button><button data-command="Search the web for latest AI news">WEB SEARCH</button><button data-command="List my workspace files">MY FILES</button></div>
+        </article>
+        <aside class="side-column">
+          <article class="panel"><div class="panel-heading"><div><div class="eyebrow">PERSONAL ORGANIZER</div><h2>Reminders</h2></div><span class="count-badge" id="reminder-count">0</span></div><form id="reminder-form" class="reminder-form"><input id="reminder-input" placeholder="Add a reminder…" aria-label="Reminder text"><button type="submit" aria-label="Add reminder">+</button></form><ul id="reminder-list" class="reminder-list"><li class="empty">No reminders yet.</li></ul></article>
+          <article class="panel briefing"><div class="eyebrow">AT A GLANCE</div><h2>Daily briefing</h2><p id="briefing-text">Preparing your system briefing…</p><button id="briefing-button" class="outline-button">HEAR BRIEFING <span>↗</span></button></article>
+        </aside>
+      </section>
+      <footer><span>J.A.R.V.I.S. · MAYA</span><span>Voice recognition runs in your browser. Local actions stay on this device.</span></footer>
+    </main>
+  </div>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>
